@@ -11,3 +11,17 @@ Etape 1 - Concevoir l'arborescence des topics (07.A)
 
 4.  Question: Quelle est la différence entre + et # (vus en séance 06) ? Donnez un exemple de filtre pour chacun.
     Réponse: + remplace un seul niveau (par exemple serre/+/telemetry), alors que # remplace zéro, un ou plusieurs niveaux de topic.
+
+Étape 2 — Écrire le contrat de messages (07.B)
+
+5.  Question: {"t": "21,5"} est du JSON valide, et le broker l'a accepté. En quoi ne respecte-t-il pas le contrat, et qui doit le détecter ?
+    Réponse: Le champ t est une chaîne de caractères alors qu'il devrait être un nombre. La virgule comme séparateur décimal n'est pas conforme à la norme JSON (qui utilise le point). C'est l'application qui doit le détecter.
+
+6.  Question: Pourquoi le champ ts est-il écrit par l'objet et non par l'application à la réception ? Donnez un scénario concret où la différence se voit.
+    Réponse: La date de mesure (ts) doit venir de l'objet car la réception n'est pas la mesure, à condition que l'horloge de l'objet soit juste. Par exemple, si un capteur perd le réseau pendant 20 minutes, garde 4 mesures en mémoire et les envoie d'un coup au retour du réseau, ts garde l'heure réelle de chaque mesure au lieu de leur donner à toutes l'heure d'arrivée.
+
+7.  Question: À quoi sert le champ v du payload ?
+    Réponse: Le champ v indique la version du format du payload pour faire évoluer le contrat sans casser les applications déjà installées.
+
+8.  Question: Pour des capteurs LoRaWAN qui envoient une mesure par heure sur un réseau facturé à l'octet, choisiriez-vous JSON ou binaire ? Pourquoi ?
+    Réponse: Il vaut mieux choisir un format binaire (comme Protobuf) plutôt que JSON, car il est beaucoup plus léger (environ 15 octets contre environ 70 octets) quand chaque octet coûte cher.
