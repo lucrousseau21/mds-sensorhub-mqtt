@@ -38,8 +38,8 @@
 
 ## Étape 3 — Fiabiliser la livraison (07.C)
 
-- **Preuves 3.1 :** [https://drive.google.com/drive/folders/1Bm0...zMdl7lvesV?usp=sharing](https://drive.google.com/drive/folders/1Bm0rkcHYMD06zgUninLIBpzMdl7lvesV?usp=sharing)
-- **Preuves 3.2 :** [https://drive.google.com/file/d/1X...0fZueTc/view?usp=sharing](https://drive.google.com/file/d/1Xox8ZxBzHinxE7kkhX-Ifbepo0fZueTc/view?usp=sharing)
+- **Preuves 1 :** [https://drive.google.com/drive/folders/1Bm0...zMdl7lvesV?usp=sharing](https://drive.google.com/drive/folders/1Bm0rkcHYMD06zgUninLIBpzMdl7lvesV?usp=sharing)
+- **Preuves 2 :** [https://drive.google.com/file/d/1X...0fZueTc/view?usp=sharing](https://drive.google.com/file/d/1Xox8ZxBzHinxE7kkhX-Ifbepo0fZueTc/view?usp=sharing)
 
 9. **Question :** Pourquoi QoS 1 impose-t-il de tolérer les doublons ? Quelle formulation de commande est tolérante : « monter de 1 °C » ou « régler à 20 °C » ?
 
@@ -56,3 +56,7 @@
 12. **Question :** Dans quel cas une mesure de température peut-elle rester en QoS 0 sans conséquence ?
 
     **Réponse :** Une mesure de température peut rester en QoS 0 lorsqu'elle est envoyée fréquemment et qu'une perte ponctuelle n'est pas critique, car une nouvelle mesure arrivera bientôt.
+
+## Étape 5 — Mini-projet : une mini-flotte simulée à la main
+
+- **Preuves 3 :** [https://drive.google.com/file/d/14n5...yn3/view?usp=sharing](https://drive.google.com/file/d/14n5jmsLyykmUQViy0cAUdSiBKZZsiyn3/view?usp=sharing)
