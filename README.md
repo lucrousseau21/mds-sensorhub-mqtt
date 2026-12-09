@@ -25,3 +25,20 @@ Etape 1 - Concevoir l'arborescence des topics (07.A)
 
 8.  Question: Pour des capteurs LoRaWAN qui envoient une mesure par heure sur un réseau facturé à l'octet, choisiriez-vous JSON ou binaire ? Pourquoi ?
     Réponse: Il vaut mieux choisir un format binaire (comme Protobuf) plutôt que JSON, car il est beaucoup plus léger (environ 15 octets contre environ 70 octets) quand chaque octet coûte cher.
+
+Étape 3 — Fiabiliser la livraison (07.C)
+
+Preuves 3.1: https://drive.google.com/drive/folders/1Bm0rkcHYMD06zgUninLIBpzMdl7lvesV?usp=sharing
+Preuves 3.2: https://drive.google.com/file/d/1Xox8ZxBzHinxE7kkhX-Ifbepo0fZueTc/view?usp=sharing
+
+9.  Question: Pourquoi QoS 1 impose-t-il de tolérer les doublons ? Quelle formulation de commande est tolérante : « monter de 1 °C » ou « régler à 20 °C » ?
+    Réponse: En QoS 1, si l'accusé de réception n'est pas reçu à temps, le message peut être renvoyé, ce qui crée des doublons. « Régler à 20 °C » est tolérante aux doublons la cible reste 20 °C, contrairement à « monter de 1 °C » qui ferait passer à 21 °C puis 22 °C.
+
+10. Question: Pourquoi le statut online est-il publié en retenu, alors qu'un flux de mesures ne l'est généralement pas ?
+    Réponse: Le statut online est publié en retenu pour qu'un nouvel abonné sache immédiatement si l'objet est en ligne à l'ouverture. Un flux de mesures n'est généralement pas retenu car une ancienne mesure ne représente pas l'état actuel et un nouvel abonné attend un flux continu plutôt qu'une valeur figée.
+
+11. Question: Le testament se déclenche-t-il quand un objet se déconnecte proprement ? Que doit alors publier l'objet lui-même ?
+    Réponse: Non, le testament ne se déclenche pas lors d'une déconnexion propre (Ctrl+D), car la session se ferme normalement. L'objet doit alors publier lui-même offline sur son topic de statut avant de se déconnecter.
+
+12. Question: Dans quel cas une mesure de température peut-elle rester en QoS 0 sans conséquence ?
+    Réponse: Une mesure de température peut rester en QoS 0 lorsqu'elle est envoyée fréquemment et qu'une perte ponctuelle n'est pas critique, car une nouvelle mesure arrivera bientôt.
